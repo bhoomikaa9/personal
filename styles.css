@@ -1,0 +1,979 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Sacramento&display=swap');
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 50%, #fad0c4 100%);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(255, 255, 255, 0.95);
+  --primary-color: #ff5e7e;
+  --primary-hover: #e04867;
+  --secondary-color: #8b5cf6;
+  --accent-color: #ff9a9e;
+  --text-dark: #33272a;
+  --text-muted: #6e5e63;
+  --shadow-soft: 0 15px 35px rgba(255, 94, 126, 0.18), 0 5px 15px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 20px 40px rgba(255, 94, 126, 0.28), 0 8px 20px rgba(0, 0, 0, 0.08);
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+}
+
+[data-theme="lavender"] {
+  --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+  --primary-color: #7c3aed;
+  --primary-hover: #6d28d9;
+  --accent-color: #c084fc;
+}
+
+[data-theme="warm-moon"] {
+  --bg-gradient: linear-gradient(135deg, #2b1055 0%, #7597de 100%);
+  --card-bg: rgba(30, 20, 50, 0.78);
+  --card-border: rgba(255, 255, 255, 0.2);
+  --text-dark: #fce7f3;
+  --text-muted: #cbd5e1;
+  --primary-color: #f472b6;
+  --primary-hover: #ec4899;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-x: hidden;
+  position: relative;
+  transition: background 0.6s ease;
+}
+
+/* Background floating hearts canvas */
+#bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Confetti canvas */
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* App Container */
+.app-container {
+  width: 100%;
+  max-width: 850px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header & Controls */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 50px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  margin-bottom: 24px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Fredoka', cursive;
+  font-size: 1.25rem;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.brand-logo span {
+  animation: pulseHeart 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseHeart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-icon {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.btn-icon:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: #ffffff;
+  color: var(--primary-color);
+  box-shadow: 0 6px 16px rgba(255, 94, 126, 0.2);
+}
+
+/* Progress Tracker */
+.progress-bar-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.dots-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dot.active {
+  width: 28px;
+  border-radius: 20px;
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 12px var(--primary-color);
+}
+
+.chapter-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+/* Pages / Chapters Wrapper */
+.pages-wrapper {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 520px;
+  margin-bottom: 20px;
+}
+
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(30px) scale(0.96);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  padding: 36px 30px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  position: relative;
+  z-index: 2;
+}
+
+/* Typography & Titles */
+.page-subtitle {
+  font-family: 'Fredoka', cursive;
+  font-size: 0.95rem;
+  color: var(--primary-color);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.page-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2rem;
+  color: var(--text-dark);
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.page-title span {
+  color: var(--primary-color);
+}
+
+/* Navigation Footer Buttons */
+.nav-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.btn-nav {
+  padding: 12px 26px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.btn-prev, .btn-restart {
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text-dark);
+}
+
+.btn-prev:hover, .btn-restart:hover {
+  background: #ffffff;
+  transform: translateX(-4px);
+}
+
+.btn-next, .btn-primary {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+.btn-next:hover, .btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ==========================================
+   CHAPTER 1: Animated Envelope
+   ========================================== */
+.envelope-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  padding: 20px 0;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 280px;
+  height: 190px;
+  background: #ff758c;
+  border-radius: 16px;
+  box-shadow: 0 15px 30px rgba(255, 117, 140, 0.3);
+  cursor: pointer;
+  transition: transform 0.4s ease;
+  overflow: visible;
+}
+
+.envelope-wrapper:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-top: 100px solid #ff4e6e;
+  transform-origin: top;
+  transition: transform 0.6s ease, z-index 0.6s ease;
+  z-index: 5;
+}
+
+.envelope-wrapper.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.wax-seal {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 54px;
+  background: radial-gradient(circle, #e63946 0%, #b71c1c 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  z-index: 6;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.envelope-wrapper.open .wax-seal {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.5);
+  pointer-events: none;
+}
+
+.letter-peek {
+  position: absolute;
+  bottom: 10px;
+  left: 15px;
+  right: 15px;
+  height: 160px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 3;
+}
+
+.envelope-wrapper.open .letter-peek {
+  transform: translateY(-90px);
+  z-index: 7;
+}
+
+.letter-peek h3 {
+  font-family: 'Sacramento', cursive;
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 6px;
+}
+
+.envelope-hint {
+  font-family: 'Fredoka', cursive;
+  font-size: 1rem;
+  color: var(--text-muted);
+  animation: bounce 1.8s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ==========================================
+   CHAPTER 2: Apology Letter & Warm Hug
+   ========================================== */
+.letter-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid rgba(255, 94, 126, 0.2);
+  width: 100%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.letter-content {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-dark);
+}
+
+.letter-content p {
+  margin-bottom: 16px;
+}
+
+.letter-highlight {
+  font-family: 'Fredoka', cursive;
+  font-size: 1.25rem;
+  color: var(--primary-color);
+  background: rgba(255, 94, 126, 0.08);
+  padding: 12px 18px;
+  border-left: 4px solid var(--primary-color);
+  border-radius: 8px;
+  margin: 18px 0;
+}
+
+.hug-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-hug {
+  background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+  color: #fff;
+  border: none;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  padding: 14px 28px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 20px rgba(255, 117, 140, 0.35);
+  transition: all 0.3s ease;
+}
+
+.btn-hug:hover {
+  transform: scale(1.06);
+  box-shadow: 0 12px 28px rgba(255, 117, 140, 0.5);
+}
+
+.hug-count {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* ==========================================
+   CHAPTER 3: 3D Flip Cards
+   ========================================== */
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.flip-card {
+  background-color: transparent;
+  width: 100%;
+  height: 170px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-style: preserve-3d;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.flip-front {
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--text-dark);
+}
+
+.flip-front .icon {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.flip-front h4 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.15rem;
+  color: var(--primary-color);
+}
+
+.flip-front .hint-tap {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.flip-back {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%);
+  color: #33272a;
+  transform: rotateY(180deg);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* ==========================================
+   CHAPTER 4: Pinky Promises
+   ========================================== */
+.promise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.promise-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.promise-item:hover {
+  transform: translateX(6px);
+  background: #ffffff;
+  border-color: var(--primary-color);
+}
+
+.promise-checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: transparent;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.promise-item.checked .promise-checkbox {
+  background: var(--primary-color);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.promise-item.checked .promise-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.promise-text {
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.promise-progress-box {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 12px 18px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.promise-bar {
+  flex: 1;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.promise-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+  transition: width 0.5s ease;
+  border-radius: 10px;
+}
+
+.promise-status {
+  font-family: 'Fredoka', cursive;
+  font-size: 0.95rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   CHAPTER 5: Memory Scrapbook
+   ========================================== */
+.scrapbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.polaroid-card {
+  background: #ffffff;
+  padding: 14px 14px 22px 14px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transform: rotate(calc(var(--angle, 0) * 1deg));
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.polaroid-card:nth-child(1) { --angle: -2; }
+.polaroid-card:nth-child(2) { --angle: 2; }
+.polaroid-card:nth-child(3) { --angle: -1.5; }
+
+.polaroid-card:hover {
+  transform: rotate(0deg) scale(1.05);
+  z-index: 10;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.15);
+}
+
+.polaroid-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  background: #fff5f7;
+}
+
+.polaroid-caption {
+  font-family: 'Sacramento', cursive;
+  font-size: 1.4rem;
+  text-align: center;
+  color: var(--text-dark);
+}
+
+.polaroid-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border-radius: 2px;
+}
+
+.custom-photo-tip {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.6);
+  padding: 8px 14px;
+  border-radius: 20px;
+  text-align: center;
+  margin-top: 6px;
+}
+
+/* ==========================================
+   CHAPTER 6: Love Coupons
+   ========================================== */
+.coupons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.coupon-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 2px dashed var(--primary-color);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+}
+
+.coupon-icon {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.coupon-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.coupon-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.btn-redeem {
+  background: rgba(255, 94, 126, 0.1);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.9rem;
+  padding: 8px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-redeem:hover {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+.coupon-card.redeemed .btn-redeem {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+  pointer-events: none;
+}
+
+.coupon-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg) scale(0);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.4rem;
+  color: #10b981;
+  border: 3px solid #10b981;
+  padding: 6px 16px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.coupon-card.redeemed .coupon-stamp {
+  transform: translate(-50%, -50%) rotate(-15deg) scale(1);
+  opacity: 1;
+}
+
+/* ==========================================
+   CHAPTER 7: Forgiveness Game
+   ========================================== */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 300px;
+  position: relative;
+  text-align: center;
+}
+
+.puppy-illustration {
+  font-size: 5rem;
+  margin-bottom: 16px;
+  animation: floatPuppy 3s ease-in-out infinite;
+}
+
+@keyframes floatPuppy {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.game-question {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.6rem;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+}
+
+.game-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  min-height: 70px;
+  position: relative;
+}
+
+.btn-yes {
+  background: #10b981;
+  color: #ffffff;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.25rem;
+  padding: 14px 36px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.35);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-yes:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.5);
+}
+
+.btn-no {
+  background: #ef4444;
+  color: #ffffff;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  padding: 14px 30px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+/* ==========================================
+   CHAPTER 8: Final Promise & Celebration
+   ========================================== */
+.celebration-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.final-heart-icon {
+  font-size: 4rem;
+  animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.15); }
+}
+
+.final-note {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  max-width: 600px;
+  color: var(--text-dark);
+}
+
+.signature {
+  font-family: 'Sacramento', cursive;
+  font-size: 2.6rem;
+  color: var(--primary-color);
+  margin-top: 10px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .app-container {
+    padding: 12px;
+  }
+
+  .page {
+    padding: 24px 18px;
+  }
+
+  .page-title {
+    font-size: 1.6rem;
+  }
+
+  .envelope-wrapper {
+    width: 240px;
+    height: 165px;
+  }
+
+  .envelope-flap {
+    border-left-width: 120px;
+    border-right-width: 120px;
+    border-top-width: 90px;
+  }
+
+  .flip-grid, .scrapbook-grid, .coupons-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-nav {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}

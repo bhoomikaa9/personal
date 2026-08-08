@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Note For You, My Love 💖</title>
+  <meta name="description"
+    content="A cute animated storybook note saying sorry, expressing my love, and promising it won't happen again." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- Floating Background Particles -->
+  <canvas id="bgCanvas"></canvas>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" src="assets/khat.mp3" loop preload="auto"></audio>
+
+  <div class="app-container">
+
+    <!-- Header Controls -->
+    <header>
+      <div class="brand-logo">
+        <span>💖</span> For My Special One
+      </div>
+      <div class="controls">
+        <button id="themeToggle" class="btn-icon" title="Switch Theme">🎨 Theme</button>
+        <button id="musicToggle" class="btn-icon" title="Toggle Soft Music">🎵 Play Music</button>
+      </div>
+    </header>
+
+    <!-- Navigation Progress Indicator -->
+    <div class="progress-bar-container">
+      <div class="dots-wrapper">
+        <div class="dot active" data-page="0" title="Chapter 1: Cover"></div>
+        <div class="dot" data-page="1" title="Chapter 2: Letter"></div>
+        <div class="dot" data-page="2" title="Chapter 3: Why I Love You"></div>
+        <div class="dot" data-page="3" title="Chapter 4: Pinky Promises"></div>
+        <div class="dot" data-page="4" title="Chapter 5: Scrapbook"></div>
+        <div class="dot" data-page="5" title="Chapter 6: Forgive Me?"></div>
+        <div class="dot" data-page="6" title="Chapter 7: Forever & Always"></div>
+      </div>
+      <div class="chapter-label" id="chapterLabel">1. Open With Love 💌</div>
+    </div>
+
+    <!-- Multi-Chapter Storybook Pages -->
+    <main class="pages-wrapper">
+
+      <!-- ==========================================
+           CHAPTER 1: Cover / Envelope Page
+           ========================================== -->
+      <section class="page active" id="page-0">
+        <div class="page-subtitle">Special Delivery</div>
+        <h1 class="page-title">I Have A Special Note For <span>You</span> 💌</h1>
+
+        <div class="envelope-container">
+          <div class="envelope-wrapper" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">💖</div>
+            <div class="letter-peek">
+              <h3>Tap To Read</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">A heartfelt letter inside...</p>
+            </div>
+          </div>
+          <p class="envelope-hint">✨ Tap the sealed envelope to open ✨</p>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-nav btn-prev" disabled>← Back</button>
+          <button class="btn-nav btn-next">Open Note →</button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           CHAPTER 2: Sincere Apology Letter
+           ========================================== -->
+      <section class="page" id="page-1">
+        <div class="page-subtitle">From The Bottom Of My Heart</div>
+        <h2 class="page-title">I'm So <span>Sorry</span>, My Love 🥺</h2>
+
+        <div class="letter-card">
+          <div class="letter-content">
+            <p><strong>My Dearest,</strong></p>
+            <p>I know I made a mistake and it hurt your feelings. Knowing that I caused your pain that breaks my heart
+              into a million pieces.</p>
+
+            <div class="letter-highlight">
+              "I never did it intentionally, because your happiness and your smile mean the absolute world to me."
+            </div>
+
+            <p>You mean more to me than words can ever describe, and I never want to be the reason behind your sadness.
+              I am truly, deeply sorry from the bottom of my heart... 💖</p>
+            <p>Your laddu loves you a lot and missing you, your hug, your voice, your kisses... Please forgive you laddu
+              🥺</p>
+          </div>
+        </div>
+
+
+        <div class="nav-footer">
+          <button class="btn-nav btn-prev">← Previous</button>
+          <button class="btn-nav btn-next">Next Page →</button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           CHAPTER 3: Why You Mean Everything (Flip Cards)
+           ========================================== -->
+      <section class="page" id="page-2">
+        <div class="page-subtitle">My Favorite Things About Us</div>
+        <h2 class="page-title">Why You Mean <span>Everything</span> 💖</h2>
+
+        <div class="flip-grid">
+          <!-- Card 1 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="icon">💖</div>
+                <h4>Your Kind Heart</h4>
+                <div class="hint-tap">(Tap to flip)</div>
+              </div>
+              <div class="flip-back">
+                How deeply you care and how safe & loved I feel whenever I am with you.
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="icon">😊</div>
+                <h4>Your Precious Smile</h4>
+                <div class="hint-tap">(Tap to flip)</div>
+              </div>
+              <div class="flip-back">
+                Your smile brightens up my worst days and lights up my whole world instantly!
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="icon">🤭</div>
+                <h4>Our Inside Jokes</h4>
+                <div class="hint-tap">(Tap to flip)</div>
+              </div>
+              <div class="flip-back">
+                Nobody makes me laugh or understands me the way you do. You're my best friend!
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="icon">🛡️</div>
+                <h4>Your Loving Support</h4>
+                <div class="hint-tap">(Tap to flip)</div>
+              </div>
+              <div class="flip-back">
+                You always stand by me and support my dreams with so much warmth and patience.
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="icon">🧸</div>
+                <h4>Your Warm Embraces</h4>
+                <div class="hint-tap">(Tap to flip)</div>
+              </div>
+              <div class="flip-back">
+                My absolute favorite place in the entire world is right inside your warm arms.
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="icon">✨</div>
+                <h4>Just YOU</h4>
+                <div class="hint-tap">(Tap to flip)</div>
+              </div>
+              <div class="flip-back">
+                Even when things aren't perfect, you are always my favorite person in the world forever!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-nav btn-prev">← Previous</button>
+          <button class="btn-nav btn-next">Next Page →</button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           CHAPTER 4: Pinky Promises Tracker
+           ========================================== -->
+      <section class="page" id="page-3">
+        <div class="page-subtitle">Sealed With A Heart</div>
+        <h2 class="page-title">My <span>Pinky Promises</span> To You 🤙</h2>
+
+        <div class="promise-list">
+          <div class="promise-item">
+            <div class="promise-checkbox">✓</div>
+            <div class="promise-text">I promise to always listen and understand your feelings better.</div>
+          </div>
+
+          <div class="promise-item">
+            <div class="promise-checkbox">✓</div>
+            <div class="promise-text">I promise that I will NEVER intentionally do anything to hurt you.</div>
+          </div>
+
+          <div class="promise-item">
+            <div class="promise-checkbox">✓</div>
+            <div class="promise-text">I promise extra love, tight hugs, and patience whenever you need it.</div>
+          </div>
+
+          <div class="promise-item">
+            <div class="promise-checkbox">✓</div>
+            <div class="promise-text">I promise to communicate calmly, openly, and lovingly with you.</div>
+          </div>
+
+          <div class="promise-item">
+            <div class="promise-checkbox">✓</div>
+            <div class="promise-text">I promise to cherish and protect your heart every single day.</div>
+          </div>
+        </div>
+
+        <div class="promise-progress-box">
+          <div class="promise-bar">
+            <div class="promise-fill" id="promiseFill"></div>
+          </div>
+          <div class="promise-status" id="promiseStatus">0 of 5 Sealed</div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-nav btn-prev">← Previous</button>
+          <button class="btn-nav btn-next">Next Page →</button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           CHAPTER 5: Our Memory Scrapbook
+           ========================================== -->
+      <section class="page" id="page-4">
+        <div class="page-subtitle">Precious Memories</div>
+        <h2 class="page-title">Our Cute <span>Scrapbook</span> 📸</h2>
+
+        <div class="scrapbook-grid">
+          <div class="polaroid-card">
+            <div class="polaroid-tape"></div>
+            <img src="assets/photo1.jpg" alt="Cute Bear Hug" class="polaroid-img" />
+            <div class="polaroid-caption">Sending laddu's hugs 🐻❤️</div>
+          </div>
+
+          <div class="polaroid-card">
+            <div class="polaroid-tape"></div>
+            <img src="assets/photo2.jpg" alt="Under the Stars" class="polaroid-img" />
+            <div class="polaroid-caption">Under the stars with you ✨</div>
+          </div>
+
+          <div class="polaroid-card">
+            <div class="polaroid-tape"></div>
+            <img src="assets/photo3.jpg" alt="Pinky Promise" class="polaroid-img" />
+            <div class="polaroid-caption">Pinky promise forever 🤙</div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-nav btn-prev">← Previous</button>
+          <button class="btn-nav btn-next">Next Page →</button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           CHAPTER 6: Forgiveness Game
+           ========================================== -->
+      <section class="page" id="page-5">
+        <div class="page-subtitle">The Big Question</div>
+        <h2 class="page-title">Will You <span>Forgive Your laddu?</span> 🥺</h2>
+
+        <div class="game-container">
+          <div class="puppy-illustration">🥺👉👈</div>
+          <div class="game-question">Will you give me your forgiveness and a smile?</div>
+
+          <div class="game-buttons">
+            <button id="btnYes" class="btn-yes">YES! 💕</button>
+            <button id="btnNo" class="btn-no">No 😜</button>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-nav btn-prev">← Previous</button>
+          <button class="btn-nav btn-next">Final Note →</button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           CHAPTER 7: Final Promise Note
+           ========================================== -->
+      <section class="page" id="page-6">
+        <div class="page-subtitle">Together Forever</div>
+        <h2 class="page-title">Thank You For <span>Forgiving Me</span> 💖</h2>
+
+        <div class="celebration-box">
+          <div class="final-heart-icon">💖✨🎆</div>
+          <div class="final-note">
+            <p>Thank you for your love, your kind heart, and for being the most incredible person in my life.</p>
+            <p>I promise to love you, respect your feelings, and treasure you every single day. It won't happen again!
+            </p>
+          </div>
+          <div class="signature">Yours Always & Forever 💌</div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-nav btn-restart" id="btnBackStart">← Back To Beginning</button>
+          <button class="btn-nav btn-primary" id="btnReplay">Replay Love Note 🔄</button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
